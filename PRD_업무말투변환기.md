@@ -83,14 +83,14 @@ AI도 사람도 "끝"의 기준이 명확해야 헤매지 않습니다. 기준 �
 
 ### 백엔드
 
-- [ ] FastAPI 서버가 로컬에서 정상 실행된다 (`uvicorn main:app`)
-- [ ] Health Check 기능이 존재해야 한다
-- [ ] `POST /api/convert` 엔드포인트가 존재한다
-- [ ] Upstage Solar-Pro3 API 호출이 정상 작동한다
-- [ ] 수신 대상(4종)에 따라 다른 프롬프트가 적용된다
-- [ ] CORS 설정이 되어 있어 프론트엔드에서 호출 가능하다
-- [ ] `.env` 파일로 API 키를 관리하고, `.gitignore`에 등록되어 있다
-- [ ] FastAPI 서버에 Staic Page(`index.html`) 라우팅 기능이 있어야 한다
+- [x] FastAPI 서버가 로컬에서 정상 실행된다 (`uvicorn main:app`)
+- [x] Health Check 기능이 존재해야 한다
+- [x] `POST /api/convert` 엔드포인트가 존재한다
+- [x] Upstage Solar-Pro3 API 호출이 정상 작동한다
+- [x] 수신 대상(4종)에 따라 다른 프롬프트가 적용된다
+- [x] CORS 설정이 되어 있어 프론트엔드에서 호출 가능하다
+- [x] .env 파일로 API 키를 관리하고, .gitignore에 등록되어 있다
+- [x] FastAPI 서버에 Staic Page(`index.html`) 라우팅 기능이 있어야 한다
 
 ### 프론트엔드
 
@@ -290,20 +290,21 @@ Content-Type: application/json
 2. 디렉토리 구조 생성
 3. `.gitignore` 작성 — `.env` 반드시 포함
 4. Upstage API 키 발급 및 `.env` 파일 작성
-5. `requirements.txt` 작성하고 의존성의 버전(use context7)을 명시해야 함
+5. `requirements.txt` 작성하고 의존성들의 버전은 반드시 최신 버전을 사용해야 함(use context7)
 6. 가상환경(`venv`) 폴더를 생성하고 `requirements.txt` 명시된 의존성을 가상환경에 설치해야 함
 
 ---
 
-### STEP 2. 백엔드 구현 
+### [x] STEP 2. 백엔드 구현 
 
-> 원칙 2 적용: 구현 전 Solar-Pro3 연동 방식을 먼저 확인하세요.
+> 원칙 2 적용: 구현 전 Solar-Pro3 연동 방식을 먼저 확인하세요. 
+(Upstage 공식 문서를 확인하거나 context7 서비스를 활용하세요)
 
 **구현 순서**
 
 1. `schemas.py` — 데이터 모델 정의(요청/응답 데이터 모델 정의)
 2. `templates.py` — 프롬프트 템플릿 작성(수신 대상별 프롬프트 템플릿 작성)
-3. `tone_converter.py` — 핵심 변환 로직 구현(LangChain + Solar-Pro2 연동)
+3. `tone_converter.py` — 핵심 변환 로직 구현(LangChain + Solar-Pro3 연동)
 4. `convert.py` — API 라우터 구현
 5. `main.py` — 메인 앱 설정(FastAPI 앱 + CORS 설정)
 6. 로컬 서버 실행 및 테스트 (`uvicorn main:app --reload`)
@@ -344,7 +345,7 @@ app.include_router(convert.router, prefix="/api")
 
 ---
 
-### STEP 3. 프론트엔드 구현
+### [ ] STEP 3. 프론트엔드 구현
 
 **구현 순서**
 
@@ -390,7 +391,7 @@ async function convertTone() {
 
 ---
 
-### STEP 4. 배포
+### [ ] STEP 4. 배포
 
 > 배포 전 셀프 체크: 프론트엔드 → 백엔드 → LLM의 흐름을 말로 설명할 수 있는가?
 

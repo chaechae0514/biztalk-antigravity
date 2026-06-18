@@ -1,0 +1,160 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BizTalk Tone Converter API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/convert": {
+      "post": {
+        "summary": "Convert Tone",
+        "operationId": "convert_tone_api_convert_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConvertRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConvertResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ConvertRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "변환할 원문 텍스트",
+            "minLength": 1
+          },
+          "target_audience": {
+            "type": "string",
+            "title": "Target Audience",
+            "description": "수신 대상 (boss / colleague / client / team)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "target_audience"
+        ],
+        "title": "ConvertRequest"
+      },
+      "ConvertResponse": {
+        "properties": {
+          "converted_text": {
+            "type": "string",
+            "title": "Converted Text",
+            "description": "변환된 텍스트"
+          },
+          "target_audience": {
+            "type": "string",
+            "title": "Target Audience",
+            "description": "수신 대상"
+          },
+          "original_text": {
+            "type": "string",
+            "title": "Original Text",
+            "description": "변환할 원문 텍스트"
+          }
+        },
+        "type": "object",
+        "required": [
+          "converted_text",
+          "target_audience",
+          "original_text"
+        ],
+        "title": "ConvertResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      }
+    }
+  }
+}
